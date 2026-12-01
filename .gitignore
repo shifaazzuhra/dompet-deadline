@@ -7,3 +7,11 @@ bin/
 *.iml
 .vscode/
 .DS_Store
+
+target/
+.classpath
+.project
+.settings/
+.vscode/
+*.db
+*.class

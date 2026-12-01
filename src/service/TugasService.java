@@ -17,7 +17,7 @@ public class TugasService {
     public List<Tugas> tenggatTerdekat(List<Tugas> daftar, int jumlah) {
         List<Tugas> aktif = tugasAktif(daftar);
         aktif.sort(Comparator.comparing(Tugas::getTenggat));
-        return new ArrayList<>(aktif.subList(0, Math.min(jumlah, aktif.size())));
+        return new ArrayList<>(aktif.subList(0, Math.min(Math.max(0, jumlah), aktif.size())));
     }
 
     /** Jumlah biaya dari tugas yang masih aktif (belum selesai). */

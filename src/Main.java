@@ -1,18 +1,25 @@
-import model.Kategori;
 import repository.Database;
-import repository.KategoriRepository;
+import view.MainFrame;
+import view.Tema;
 
-/** Titik masuk aplikasi. Untuk sekarang hanya mengecek database; UI menyusul. */
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import java.sql.SQLException;
+
+/** Titik masuk aplikasi Dompet Deadline. */
 public class Main {
     public static void main(String[] args) {
         try {
             Database.init();
-            System.out.println("Database siap. Kategori:");
-            for (Kategori k : new KategoriRepository().findAll()) {
-                System.out.println(" - " + k.getNama() + " (" + k.getJenis() + ")");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Database tidak bisa dibuka:\n" + e.getMessage(),
+                    "Dompet Deadline", JOptionPane.ERROR_MESSAGE);
+            return;
         }
+        SwingUtilities.invokeLater(() -> {
+            Tema.terapkan();
+            new MainFrame().setVisible(true);
+        });
     }
 }

@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Jalankan tes dan bangun JAR
+        run: mvn -B clean package
+
+      - name: Buat release dan unggah JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(ls target/*.jar | grep -v original- | head -n 1)
+          echo "JAR yang diunggah: $JAR"
+          gh release create "$GITHUB_REF_NAME" "$JAR" \
+            --title "Dompet Deadline $GITHUB_REF_NAME" \
+            --notes "Unduh berkas JAR, lalu jalankan dengan: java -jar nama-berkas.jar (butuh Java 11 atau lebih baru)."

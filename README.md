@@ -2,6 +2,24 @@
 
 Dompet Deadline adalah aplikasi desktop berbasis **Java Swing** untuk membantu mahasiswa mengelola pemasukan, pengeluaran, dan tenggat tugas kuliah dalam satu tempat. Setiap transaksi pengeluaran dapat dihubungkan dengan tugas sehingga biaya aktual setiap tugas dapat diketahui.
 
+## Masalah yang diselesaikan
+
+Mahasiswa sering kehabisan dua hal sekaligus di akhir bulan: uang dan waktu. Uang biasanya dicatat di satu tempat dan tugas di tempat lain, sehingga tidak terlihat **berapa biaya sebenarnya dari setiap tugas** (cetak laporan, fotokopi, ongkos ke kampus, dan sebagainya).
+
+Dompet Deadline menghubungkan keduanya. Saat mencatat pengeluaran, pengguna dapat memilih tugas terkait, lalu aplikasi menjumlahkan biaya per tugas dan menampilkannya di tabel tugas dan dashboard.
+
+## Tampilan aplikasi
+
+![Demo penggunaan](docs/demo.gif)
+
+| Dashboard | Transaksi |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Transaksi](docs/screenshots/transaksi.png) |
+
+| Tugas | Grafik |
+|---|---|
+| ![Tugas](docs/screenshots/tugas.png) | ![Grafik](docs/screenshots/grafik.png) |
+
 ## Fitur
 
 - **Transaksi:** tambah, ubah, hapus, kategori pemasukan/pengeluaran, tanggal, catatan, dan tugas terkait (opsional). Tabel transaksi dapat diurutkan.
@@ -11,11 +29,7 @@ Dompet Deadline adalah aplikasi desktop berbasis **Java Swing** untuk membantu m
 - **Grafik:** grafik batang pengeluaran per kategori pada bulan yang dipilih, digambar langsung menggunakan `paintComponent`.
 - **Pengingat:** pemeriksaan tenggat berkala; notifikasi melalui System Tray atau dialog cadangan. Tugas dengan tenggat yang sama tidak diingatkan berulang kali.
 - **Ekspor CSV:** ekspor seluruh transaksi dengan kolom tanggal, kategori, jenis, jumlah, tugas terkait, dan catatan.
-- **Penyimpanan permanen:** SQLite melalui JDBC. Database berada di folder pengguna (`~/.dompetdeadline/dompet.db` pada Linux/macOS atau folder home pengguna pada Windows), bukan di folder proyek.
-
-## Tampilan aplikasi
-
-Tambahkan tangkapan layar atau GIF demo aplikasi pada bagian ini sebelum mengumpulkan tugas. Rubrik modul meminta README memuat tangkapan layar atau GIF demo.
+- **Penyimpanan permanen:** SQLite melalui JDBC. Database berada di folder pengguna (`~/.dompetdeadline/dompet.db`; pada Windows di folder home pengguna), bukan di folder proyek.
 
 ## Teknologi
 
@@ -23,11 +37,21 @@ Tambahkan tangkapan layar atau GIF demo aplikasi pada bagian ini sebelum mengump
 - Java Swing
 - JDBC dan SQLite (Xerial SQLite JDBC)
 - JUnit 5 untuk unit test
-- Maven untuk build (opsional; bonus build)
+- Maven untuk build
 
 ## Cara menjalankan
 
-### Dengan Maven (disarankan)
+### Dari berkas JAR (paling mudah)
+
+1. Unduh `DompetDeadline-1.0.0.jar` dari halaman [Releases](../../releases) repositori ini.
+2. Pastikan Java 11 atau lebih baru terpasang (`java -version`).
+3. Jalankan:
+
+```bash
+java -jar DompetDeadline-1.0.0.jar
+```
+
+### Dengan Maven
 
 Pastikan JDK 11+ dan Maven sudah terpasang. Dari folder proyek jalankan:
 
@@ -55,14 +79,14 @@ java -cp "out;lib/*" Main
 
 ```bash
 mkdir -p out
- javac -cp 'lib/*' -d out $(find src -name '*.java')
+javac -cp 'lib/*' -d out $(find src -name '*.java')
 java -cp 'out:lib/*' Main
 ```
 
 ## Struktur proyek
 
 ```text
-DompetDeadline/
+dompet-deadline/
 ├── src/
 │   ├── Main.java
 │   ├── model/        # Kategori, Transaksi, Tugas
@@ -71,9 +95,13 @@ DompetDeadline/
 │   └── view/         # Seluruh tampilan Java Swing
 ├── test/             # Unit test JUnit
 ├── lib/              # Driver SQLite JDBC untuk kompilasi manual
+├── docs/             # Tangkapan layar dan GIF demo
 ├── pom.xml
+├── LICENSE
 └── README.md
 ```
+
+Kode dibuat berlapis: kelas tampilan (`view`) tidak berisi SQL, query hanya ada di `repository`, dan logika yang bisa diuji dipisahkan di `service`.
 
 ## Database
 
@@ -85,4 +113,10 @@ Jalankan seluruh unit test dengan `mvn test`. Pengujian mencakup perhitungan sis
 
 ## Catatan
 
-Jangan mengunggah database pribadi (`*.db`). Data aplikasi tersimpan di folder pengguna masing-masing.
+- Uang disimpan sebagai bilangan bulat rupiah (`long`), bukan `double`.
+- Semua query yang membawa input pengguna memakai `PreparedStatement`.
+- Jangan mengunggah database pribadi (`*.db`). Data aplikasi tersimpan di folder pengguna masing-masing.
+
+## Lisensi
+
+Lihat berkas [LICENSE](LICENSE).
